@@ -60,3 +60,10 @@ Ortam, Fedora Linux üzerinde **QEMU/KVM (`virt-manager`)** sanallaştırma alty
 * **Sanallaştırma:** QEMU/KVM, `virt-manager`
 * **Sistem & Kimlik Yönetimi:** Active Directory Domain Services (AD DS), DNS, DHCP, Group Policy Management (`GPMC`), PowerShell
 * **Log Analizi & Tespit:** Windows Event Viewer (`Security Logs` — Event ID `4625`, `4740`, `4688`)
+
+---
+
+## 📋 Standart Operasyon Prosedürleri (SOP)
+Kurumsal IT destek ve SOC olay müdahale süreçleri için hazırlanan operasyonel dokümanlar:
+* [SOP-01: Yeni Kullanıcı Hesabı Oluşturma Prosedürü](docs/Yeni_Kullanici_Acma_SOP.md)
+* [SOP-02: Kilitlenen Kullanıcı Hesabı İnceleme ve Kilit Açma Prosedürü](docs/Hesap_Kilidi_Acma_SOP.md)
