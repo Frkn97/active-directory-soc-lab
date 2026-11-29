@@ -28,13 +28,17 @@ Ortam, Fedora Linux üzerinde **QEMU/KVM (`virt-manager`)** sanallaştırma alty
    * **İş İstasyonu Sıkılaştırma (`GPO-Workstation-Hardening`):** Standart kullanıcıların Windows Kayıt Defteri düzenleyicisine (`regedit.exe`) erişimi engellendi.
    * **Gelişmiş Denetim Kayıtları (Audit Policy):** `Logon/Logoff`, `Account Logon` ve `Detailed Tracking` kategorileri için hem *Success* hem *Failure* loglaması aktif edildi.
 
+![OU ve Group Policy Mimarisi](screenshots/00-ou-gpo-architecture.png)
+
 ---
 
 ## 🚨 Saldırı Simülasyonu ve SOC Log Analizi
 
 ### 1. Politika ve Erişim Kontrolü Doğrulaması (`CLIENT01`)
-* `HUSMEK\ahmet.husmek` (IT) kullanıcısı ile `regedit` çalıştırıldığında GPO kısıtlamasının aktif olduğu doğrulandı.
+* `HUSMEK\ahmet.husmek` (IT) kullanıcısı ile `gpupdate /force` sonrası GPO kurallarının istemciye uygulandığı doğrulandı.
 * `dir \\DC01\Finance$` komutu ile yetkisiz klasör erişimi test edildi ve `Access is denied` yanıtı alındı.
+
+![GPO ve RBAC Erişim Kontrolü Testi](screenshots/04-rbac-access-denied.png)
 
 ### 2. SMB Brute-Force Simülasyonu ve Tespiti
 * `CLIENT01` (`192.168.50.100`) üzerinden `HUSMEK\ayse.kaya` hesabına yönelik ardışık hatalı SMB kimlik doğrulama (`IPC$`) denemeleri gerçekleştirildi (`System error 1326`).
